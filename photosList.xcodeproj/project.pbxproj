@@ -7,19 +7,35 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5DB4B9251C44FFBAB8E5A0A9 /* Pods_photosList.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2355BDE2106C7AC065DD2FC7 /* Pods_photosList.framework */; };
 		B38B0E1728341A7700E1E730 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38B0E1628341A7700E1E730 /* AppDelegate.swift */; };
 		B38B0E1928341A7700E1E730 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38B0E1828341A7700E1E730 /* SceneDelegate.swift */; };
 		B38B0E2028341A7900E1E730 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B38B0E1F28341A7900E1E730 /* Assets.xcassets */; };
 		B38B0E2328341A7900E1E730 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = B38B0E2128341A7900E1E730 /* LaunchScreen.storyboard */; };
+		B38B0E2D28341C9600E1E730 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38B0E2C28341C9600E1E730 /* ViewController.swift */; };
+		B38B0E2F28341CAB00E1E730 /* UITableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38B0E2E28341CAB00E1E730 /* UITableView.swift */; };
+		B38B0E3428341CEF00E1E730 /* AlamofireAdaptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38B0E3328341CEF00E1E730 /* AlamofireAdaptor.swift */; };
+		B38B0E3628341D0300E1E730 /* NetworkInterface.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38B0E3528341D0300E1E730 /* NetworkInterface.swift */; };
+		B38B0E3828341D3B00E1E730 /* CoreNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38B0E3728341D3B00E1E730 /* CoreNetwork.swift */; };
+		B38B0E3A28341D5300E1E730 /* HostService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38B0E3928341D5300E1E730 /* HostService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		2355BDE2106C7AC065DD2FC7 /* Pods_photosList.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_photosList.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		4185500E3FA509B167D68CA4 /* Pods-photosList.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-photosList.release.xcconfig"; path = "Target Support Files/Pods-photosList/Pods-photosList.release.xcconfig"; sourceTree = "<group>"; };
 		B38B0E1328341A7700E1E730 /* photosList.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = photosList.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B38B0E1628341A7700E1E730 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		B38B0E1828341A7700E1E730 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		B38B0E1F28341A7900E1E730 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B38B0E2228341A7900E1E730 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		B38B0E2428341A7900E1E730 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B38B0E2C28341C9600E1E730 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		B38B0E2E28341CAB00E1E730 /* UITableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITableView.swift; sourceTree = "<group>"; };
+		B38B0E3328341CEF00E1E730 /* AlamofireAdaptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlamofireAdaptor.swift; sourceTree = "<group>"; };
+		B38B0E3528341D0300E1E730 /* NetworkInterface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkInterface.swift; sourceTree = "<group>"; };
+		B38B0E3728341D3B00E1E730 /* CoreNetwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreNetwork.swift; sourceTree = "<group>"; };
+		B38B0E3928341D5300E1E730 /* HostService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostService.swift; sourceTree = "<group>"; };
+		D310EBA5947A5708B7F5CC48 /* Pods-photosList.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-photosList.debug.xcconfig"; path = "Target Support Files/Pods-photosList/Pods-photosList.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -27,17 +43,28 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5DB4B9251C44FFBAB8E5A0A9 /* Pods_photosList.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		5437DDD153346C8DB7AAE854 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				2355BDE2106C7AC065DD2FC7 /* Pods_photosList.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		B38B0E0A28341A7700E1E730 = {
 			isa = PBXGroup;
 			children = (
 				B38B0E1528341A7700E1E730 /* photosList */,
 				B38B0E1428341A7700E1E730 /* Products */,
+				D4F948218F0B3D8B86E958DB /* Pods */,
+				5437DDD153346C8DB7AAE854 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -52,13 +79,68 @@
 		B38B0E1528341A7700E1E730 /* photosList */ = {
 			isa = PBXGroup;
 			children = (
+				B38B0E3028341CC600E1E730 /* Network */,
+				B38B0E2B28341C6A00E1E730 /* Extensions */,
+				B38B0E2A28341C6700E1E730 /* Resources */,
+			);
+			path = photosList;
+			sourceTree = "<group>";
+		};
+		B38B0E2A28341C6700E1E730 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
 				B38B0E1628341A7700E1E730 /* AppDelegate.swift */,
 				B38B0E1828341A7700E1E730 /* SceneDelegate.swift */,
 				B38B0E1F28341A7900E1E730 /* Assets.xcassets */,
 				B38B0E2128341A7900E1E730 /* LaunchScreen.storyboard */,
 				B38B0E2428341A7900E1E730 /* Info.plist */,
 			);
-			path = photosList;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		B38B0E2B28341C6A00E1E730 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				B38B0E2C28341C9600E1E730 /* ViewController.swift */,
+				B38B0E2E28341CAB00E1E730 /* UITableView.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		B38B0E3028341CC600E1E730 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				B38B0E3128341CD400E1E730 /* LowLevelNetworking */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		B38B0E3128341CD400E1E730 /* LowLevelNetworking */ = {
+			isa = PBXGroup;
+			children = (
+				B38B0E3228341CE000E1E730 /* Adapter */,
+				B38B0E3528341D0300E1E730 /* NetworkInterface.swift */,
+				B38B0E3728341D3B00E1E730 /* CoreNetwork.swift */,
+				B38B0E3928341D5300E1E730 /* HostService.swift */,
+			);
+			path = LowLevelNetworking;
+			sourceTree = "<group>";
+		};
+		B38B0E3228341CE000E1E730 /* Adapter */ = {
+			isa = PBXGroup;
+			children = (
+				B38B0E3328341CEF00E1E730 /* AlamofireAdaptor.swift */,
+			);
+			path = Adapter;
+			sourceTree = "<group>";
+		};
+		D4F948218F0B3D8B86E958DB /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				D310EBA5947A5708B7F5CC48 /* Pods-photosList.debug.xcconfig */,
+				4185500E3FA509B167D68CA4 /* Pods-photosList.release.xcconfig */,
+			);
+			path = Pods;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -68,9 +150,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = B38B0E2728341A7900E1E730 /* Build configuration list for PBXNativeTarget "photosList" */;
 			buildPhases = (
+				746E9C246F42376017CF61A4 /* [CP] Check Pods Manifest.lock */,
 				B38B0E0F28341A7700E1E730 /* Sources */,
 				B38B0E1028341A7700E1E730 /* Frameworks */,
 				B38B0E1128341A7700E1E730 /* Resources */,
+				9619DE60B45348FDFDFB225B /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -126,12 +210,60 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		746E9C246F42376017CF61A4 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-photosList-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		9619DE60B45348FDFDFB225B /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-photosList/Pods-photosList-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-photosList/Pods-photosList-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-photosList/Pods-photosList-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		B38B0E0F28341A7700E1E730 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B38B0E3828341D3B00E1E730 /* CoreNetwork.swift in Sources */,
+				B38B0E3428341CEF00E1E730 /* AlamofireAdaptor.swift in Sources */,
+				B38B0E2D28341C9600E1E730 /* ViewController.swift in Sources */,
+				B38B0E3A28341D5300E1E730 /* HostService.swift in Sources */,
+				B38B0E2F28341CAB00E1E730 /* UITableView.swift in Sources */,
 				B38B0E1728341A7700E1E730 /* AppDelegate.swift in Sources */,
+				B38B0E3628341D0300E1E730 /* NetworkInterface.swift in Sources */,
 				B38B0E1928341A7700E1E730 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -268,6 +400,7 @@
 		};
 		B38B0E2828341A7900E1E730 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = D310EBA5947A5708B7F5CC48 /* Pods-photosList.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -297,6 +430,7 @@
 		};
 		B38B0E2928341A7900E1E730 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4185500E3FA509B167D68CA4 /* Pods-photosList.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
