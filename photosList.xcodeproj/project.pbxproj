@@ -29,6 +29,11 @@
 		B38B0E572834440E00E1E730 /* MainModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38B0E562834440E00E1E730 /* MainModule.swift */; };
 		B38B0E5A2834444F00E1E730 /* MainWireFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38B0E592834444F00E1E730 /* MainWireFrame.swift */; };
 		B3C20CF6283483F300C95E3D /* Reachability.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C20CF5283483F300C95E3D /* Reachability.swift */; };
+		B3C20CFC28350FAF00C95E3D /* PhotoDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C20CFA28350FAF00C95E3D /* PhotoDetailsView.swift */; };
+		B3C20CFD28350FAF00C95E3D /* PhotoDetailsView.xib in Resources */ = {isa = PBXBuildFile; fileRef = B3C20CFB28350FAF00C95E3D /* PhotoDetailsView.xib */; };
+		B3C20CFF2835124C00C95E3D /* PhotoDetailsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C20CFE2835124C00C95E3D /* PhotoDetailsViewModel.swift */; };
+		B3C20D02283515DC00C95E3D /* PhotoDetailsWireFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C20D01283515DC00C95E3D /* PhotoDetailsWireFrame.swift */; };
+		B3C20D06283516D600C95E3D /* PhotoDetailsModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C20D05283516D600C95E3D /* PhotoDetailsModule.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -57,6 +62,11 @@
 		B38B0E562834440E00E1E730 /* MainModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainModule.swift; sourceTree = "<group>"; };
 		B38B0E592834444F00E1E730 /* MainWireFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWireFrame.swift; sourceTree = "<group>"; };
 		B3C20CF5283483F300C95E3D /* Reachability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reachability.swift; sourceTree = "<group>"; };
+		B3C20CFA28350FAF00C95E3D /* PhotoDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDetailsView.swift; sourceTree = "<group>"; };
+		B3C20CFB28350FAF00C95E3D /* PhotoDetailsView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PhotoDetailsView.xib; sourceTree = "<group>"; };
+		B3C20CFE2835124C00C95E3D /* PhotoDetailsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDetailsViewModel.swift; sourceTree = "<group>"; };
+		B3C20D01283515DC00C95E3D /* PhotoDetailsWireFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDetailsWireFrame.swift; sourceTree = "<group>"; };
+		B3C20D05283516D600C95E3D /* PhotoDetailsModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDetailsModule.swift; sourceTree = "<group>"; };
 		D310EBA5947A5708B7F5CC48 /* Pods-photosList.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-photosList.debug.xcconfig"; path = "Target Support Files/Pods-photosList/Pods-photosList.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -162,6 +172,7 @@
 			isa = PBXGroup;
 			children = (
 				B38B0E3C2834229400E1E730 /* Main */,
+				B3C20CF728350ED500C95E3D /* Photo Details */,
 			);
 			path = Modules;
 			sourceTree = "<group>";
@@ -238,21 +249,73 @@
 			path = Cell;
 			sourceTree = "<group>";
 		};
-		B38B0E582834443E00E1E730 /* Wireframe */ = {
+		B38B0E582834443E00E1E730 /* WireFrame */ = {
 			isa = PBXGroup;
 			children = (
 				B38B0E592834444F00E1E730 /* MainWireFrame.swift */,
 			);
-			path = Wireframe;
+			path = WireFrame;
 			sourceTree = "<group>";
 		};
 		B3C20CF42834834500C95E3D /* Router */ = {
 			isa = PBXGroup;
 			children = (
-				B38B0E582834443E00E1E730 /* Wireframe */,
+				B38B0E582834443E00E1E730 /* WireFrame */,
 				B38B0E40283422A200E1E730 /* Module */,
 			);
 			path = Router;
+			sourceTree = "<group>";
+		};
+		B3C20CF728350ED500C95E3D /* Photo Details */ = {
+			isa = PBXGroup;
+			children = (
+				B3C20D032835169300C95E3D /* Router */,
+				B3C20CF928350EF700C95E3D /* View */,
+				B3C20CF828350EF300C95E3D /* ViewModel */,
+			);
+			path = "Photo Details";
+			sourceTree = "<group>";
+		};
+		B3C20CF828350EF300C95E3D /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				B3C20CFE2835124C00C95E3D /* PhotoDetailsViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		B3C20CF928350EF700C95E3D /* View */ = {
+			isa = PBXGroup;
+			children = (
+				B3C20CFA28350FAF00C95E3D /* PhotoDetailsView.swift */,
+				B3C20CFB28350FAF00C95E3D /* PhotoDetailsView.xib */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		B3C20D00283515C800C95E3D /* WireFrame */ = {
+			isa = PBXGroup;
+			children = (
+				B3C20D01283515DC00C95E3D /* PhotoDetailsWireFrame.swift */,
+			);
+			path = WireFrame;
+			sourceTree = "<group>";
+		};
+		B3C20D032835169300C95E3D /* Router */ = {
+			isa = PBXGroup;
+			children = (
+				B3C20D00283515C800C95E3D /* WireFrame */,
+				B3C20D042835169E00C95E3D /* Module */,
+			);
+			path = Router;
+			sourceTree = "<group>";
+		};
+		B3C20D042835169E00C95E3D /* Module */ = {
+			isa = PBXGroup;
+			children = (
+				B3C20D05283516D600C95E3D /* PhotoDetailsModule.swift */,
+			);
+			path = Module;
 			sourceTree = "<group>";
 		};
 		D4F948218F0B3D8B86E958DB /* Pods */ = {
@@ -324,6 +387,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B3C20CFD28350FAF00C95E3D /* PhotoDetailsView.xib in Resources */,
 				B38B0E492834275800E1E730 /* PhotoCell.xib in Resources */,
 				B31263D628344D8600D1B0CB /* MainView.xib in Resources */,
 				B38B0E2328341A7900E1E730 /* LaunchScreen.storyboard in Resources */,
@@ -382,10 +446,14 @@
 			files = (
 				B38B0E572834440E00E1E730 /* MainModule.swift in Sources */,
 				B38B0E3828341D3B00E1E730 /* CoreNetwork.swift in Sources */,
+				B3C20D06283516D600C95E3D /* PhotoDetailsModule.swift in Sources */,
+				B3C20CFF2835124C00C95E3D /* PhotoDetailsViewModel.swift in Sources */,
 				B38B0E462834244C00E1E730 /* MainView.swift in Sources */,
 				B38B0E3428341CEF00E1E730 /* AlamofireAdaptor.swift in Sources */,
+				B3C20CFC28350FAF00C95E3D /* PhotoDetailsView.swift in Sources */,
 				B38B0E552834347900E1E730 /* SearchModel.swift in Sources */,
 				B38B0E2D28341C9600E1E730 /* ViewController.swift in Sources */,
+				B3C20D02283515DC00C95E3D /* PhotoDetailsWireFrame.swift in Sources */,
 				B3C20CF6283483F300C95E3D /* Reachability.swift in Sources */,
 				B38B0E3A28341D5300E1E730 /* HostService.swift in Sources */,
 				B38B0E4F283428BC00E1E730 /* PhotosListViewModel.swift in Sources */,

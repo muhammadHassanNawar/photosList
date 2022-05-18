@@ -17,7 +17,7 @@ final class MainView: UIViewController {
             setupTableView(photosTableView, PhotoCell.self)
         }
     }
-    private let viewModel = PhotosListViewModel()
+    var viewModel = PhotosListViewModel()
     private var cancellable = Set<AnyCancellable>()
     
     // MARK: - Lifecycle Methods
@@ -124,15 +124,26 @@ extension MainView: UITableViewDataSource, UITableViewDelegate {
         }
     }
     
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        return
-    }
-    
     private func getConfiguredPhotoCell(tableView: UITableView, for index: IndexPath) -> UITableViewCell {
         let cellViewModel = viewModel.getCellViewModel(at: index)
         let cell: PhotoCell? = tableView.dequeueReusableCell(for: index)
         cell?.configure(cellViewModel.0, hideBanner: cellViewModel.1)
+        cell?.photoImageView.tag = index.row
+        setTapRecognizerForPhotoInCell(cell: cell)
         return cell ?? UITableViewCell()
+    }
+    
+    private func setTapRecognizerForPhotoInCell(cell: PhotoCell?) {
+        let recognizer = UITapGestureRecognizer(target: self, action: #selector(imageTapped(gestureRecgonizer:)))
+        cell?.photoImageView.addGestureRecognizer(recognizer)
+        cell?.photoImageView.isUserInteractionEnabled = true
+    }
+    
+    @objc private func imageTapped(gestureRecgonizer: UITapGestureRecognizer) {
+        guard let index = gestureRecgonizer.view?.tag else {
+            return
+        }
+        viewModel.didSelectRowInPhotosTable(index: index)
     }
     
     private func setupTableView(_ tableView: UITableView,_ cellType: UITableViewCell.Type) {

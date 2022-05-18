@@ -18,6 +18,7 @@ protocol PhotosListViewModelProtocol: ObservableObject {
 final class PhotosListViewModel {
     // MARK: - Private Properties
     private let interactor: PhotoListInteractorProtocol
+    private let wireFrame: MainWireFrameProtocol?
     private var photosModels: [photo] = []
     private var areThereMorePhotos = true
     private var startFrom = 1
@@ -29,8 +30,10 @@ final class PhotosListViewModel {
     @Published var errorMessage: String?
     @Published var reloadComponent = false
     
-    init(interactor: PhotoListInteractorProtocol = PhotoListInteractor()) {
+    init(interactor: PhotoListInteractorProtocol = PhotoListInteractor(),
+         wireFrame: MainWireFrameProtocol? = nil) {
         self.interactor = interactor
+        self.wireFrame = wireFrame
     }
     
     // MARK: - Private methods
@@ -108,6 +111,7 @@ extension PhotosListViewModel: PhotosListViewModelProtocol {
     }
     
     func didSelectRowInPhotosTable(index: Int) {
-        
+        guard let selectedPhotoUrl = photosModels[index].url else { return }
+        wireFrame?.presentPhotoDetails(selectedPhotoUrl)
     }
 }

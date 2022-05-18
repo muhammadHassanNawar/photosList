@@ -23,6 +23,7 @@
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="E71-0A-qK0">
                                         <rect key="frame" x="0.0" y="0.0" width="915" height="332"/>
+                                        <gestureRecognizers/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="332" id="KNM-Cs-A8A"/>
                                         </constraints>
