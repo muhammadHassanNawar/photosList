@@ -43,6 +43,7 @@ final class PhotosListViewModel {
             if let error = error {
                 DispatchQueue.main.async {
                     self?.errorMessage = error
+                    self?.reloadComponent = false
                 }
             } else if let result = result {
                 self?.didLoadPhotos(models: result, startFrom: startFrom)
@@ -82,6 +83,7 @@ final class PhotosListViewModel {
 extension PhotosListViewModel: PhotosListViewModelProtocol {
     func didPressSearch(searchText: String) {
         self.searchText = searchText
+        self.photosModels.removeAll()
         self.startFrom = 1
         guard !isLoading else { return }
         isLoading = true

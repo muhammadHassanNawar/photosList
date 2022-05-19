@@ -10,3 +10,9 @@ target 'photosList' do
   pod 'Alamofire'
   
 end
+
+target 'photosListTests' do
+  inherit! :search_paths
+  # Pods for testing
+  pod 'Mockit', '1.5.0'
+end

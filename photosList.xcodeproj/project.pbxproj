@@ -34,11 +34,33 @@
 		B3C20CFF2835124C00C95E3D /* PhotoDetailsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C20CFE2835124C00C95E3D /* PhotoDetailsViewModel.swift */; };
 		B3C20D02283515DC00C95E3D /* PhotoDetailsWireFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C20D01283515DC00C95E3D /* PhotoDetailsWireFrame.swift */; };
 		B3C20D06283516D600C95E3D /* PhotoDetailsModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C20D05283516D600C95E3D /* PhotoDetailsModule.swift */; };
+		B3C20D0E2835415100C95E3D /* photosListViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C20D0D2835415100C95E3D /* photosListViewModelTests.swift */; };
+		B3C20D182835434700C95E3D /* LoadPhotos_Invalid.json in Resources */ = {isa = PBXBuildFile; fileRef = B3C20D172835434700C95E3D /* LoadPhotos_Invalid.json */; };
+		B3C20D1A2835435C00C95E3D /* LoadPhotos_Valid.json in Resources */ = {isa = PBXBuildFile; fileRef = B3C20D192835435C00C95E3D /* LoadPhotos_Valid.json */; };
+		B3C20D1F2835445100C95E3D /* MockValidAndInValidPhotoListInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C20D1E2835445100C95E3D /* MockValidAndInValidPhotoListInteractor.swift */; };
+		B3C20D22283545C400C95E3D /* MockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C20D21283545C400C95E3D /* MockData.swift */; };
+		B3C20D252835487800C95E3D /* MockAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C20D242835487800C95E3D /* MockAPIService.swift */; };
+		B3C20D292836675F00C95E3D /* Mockable.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C20D282836675F00C95E3D /* Mockable.swift */; };
+		B3C20D2B28366CF000C95E3D /* PhotosListTestServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C20D2A28366CF000C95E3D /* PhotosListTestServices.swift */; };
+		E26C943960912E2464BEE079 /* libPods-photosListTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 22D6139FDC8505D780861B59 /* libPods-photosListTests.a */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		B3C20D0F2835415100C95E3D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B38B0E0B28341A7700E1E730 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B38B0E1228341A7700E1E730;
+			remoteInfo = photosList;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		1404DFDA2B74850827FCA5CF /* Pods-photosListTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-photosListTests.debug.xcconfig"; path = "Target Support Files/Pods-photosListTests/Pods-photosListTests.debug.xcconfig"; sourceTree = "<group>"; };
+		22D6139FDC8505D780861B59 /* libPods-photosListTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-photosListTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2355BDE2106C7AC065DD2FC7 /* Pods_photosList.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_photosList.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		4185500E3FA509B167D68CA4 /* Pods-photosList.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-photosList.release.xcconfig"; path = "Target Support Files/Pods-photosList/Pods-photosList.release.xcconfig"; sourceTree = "<group>"; };
+		8335126EC2CCA8D429124B5B /* Pods-photosListTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-photosListTests.release.xcconfig"; path = "Target Support Files/Pods-photosListTests/Pods-photosListTests.release.xcconfig"; sourceTree = "<group>"; };
 		B31263D528344D8600D1B0CB /* MainView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainView.xib; sourceTree = "<group>"; };
 		B38B0E1328341A7700E1E730 /* photosList.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = photosList.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B38B0E1628341A7700E1E730 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -67,6 +89,15 @@
 		B3C20CFE2835124C00C95E3D /* PhotoDetailsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDetailsViewModel.swift; sourceTree = "<group>"; };
 		B3C20D01283515DC00C95E3D /* PhotoDetailsWireFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDetailsWireFrame.swift; sourceTree = "<group>"; };
 		B3C20D05283516D600C95E3D /* PhotoDetailsModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDetailsModule.swift; sourceTree = "<group>"; };
+		B3C20D0B2835415100C95E3D /* photosListTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = photosListTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B3C20D0D2835415100C95E3D /* photosListViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = photosListViewModelTests.swift; sourceTree = "<group>"; };
+		B3C20D172835434700C95E3D /* LoadPhotos_Invalid.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = LoadPhotos_Invalid.json; sourceTree = "<group>"; };
+		B3C20D192835435C00C95E3D /* LoadPhotos_Valid.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = LoadPhotos_Valid.json; sourceTree = "<group>"; };
+		B3C20D1E2835445100C95E3D /* MockValidAndInValidPhotoListInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockValidAndInValidPhotoListInteractor.swift; sourceTree = "<group>"; };
+		B3C20D21283545C400C95E3D /* MockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockData.swift; sourceTree = "<group>"; };
+		B3C20D242835487800C95E3D /* MockAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAPIService.swift; sourceTree = "<group>"; };
+		B3C20D282836675F00C95E3D /* Mockable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mockable.swift; sourceTree = "<group>"; };
+		B3C20D2A28366CF000C95E3D /* PhotosListTestServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotosListTestServices.swift; sourceTree = "<group>"; };
 		D310EBA5947A5708B7F5CC48 /* Pods-photosList.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-photosList.debug.xcconfig"; path = "Target Support Files/Pods-photosList/Pods-photosList.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -79,6 +110,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B3C20D082835415100C95E3D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E26C943960912E2464BEE079 /* libPods-photosListTests.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -86,6 +125,7 @@
 			isa = PBXGroup;
 			children = (
 				2355BDE2106C7AC065DD2FC7 /* Pods_photosList.framework */,
+				22D6139FDC8505D780861B59 /* libPods-photosListTests.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -94,6 +134,7 @@
 			isa = PBXGroup;
 			children = (
 				B38B0E1528341A7700E1E730 /* photosList */,
+				B3C20D0C2835415100C95E3D /* photosListTests */,
 				B38B0E1428341A7700E1E730 /* Products */,
 				D4F948218F0B3D8B86E958DB /* Pods */,
 				5437DDD153346C8DB7AAE854 /* Frameworks */,
@@ -104,6 +145,7 @@
 			isa = PBXGroup;
 			children = (
 				B38B0E1328341A7700E1E730 /* photosList.app */,
+				B3C20D0B2835415100C95E3D /* photosListTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -318,11 +360,84 @@
 			path = Module;
 			sourceTree = "<group>";
 		};
+		B3C20D0C2835415100C95E3D /* photosListTests */ = {
+			isa = PBXGroup;
+			children = (
+				B3C20D20283545B000C95E3D /* MockData */,
+				B3C20D152835430600C95E3D /* Modules */,
+			);
+			path = photosListTests;
+			sourceTree = "<group>";
+		};
+		B3C20D14283542F700C95E3D /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				B3C20D232835486600C95E3D /* Services */,
+				B3C20D1B283543FD00C95E3D /* Interactor */,
+				B3C20D2C283680C700C95E3D /* ViewModel */,
+			);
+			path = Main;
+			sourceTree = "<group>";
+		};
+		B3C20D152835430600C95E3D /* Modules */ = {
+			isa = PBXGroup;
+			children = (
+				B3C20D14283542F700C95E3D /* Main */,
+			);
+			path = Modules;
+			sourceTree = "<group>";
+		};
+		B3C20D162835431300C95E3D /* Response */ = {
+			isa = PBXGroup;
+			children = (
+				B3C20D172835434700C95E3D /* LoadPhotos_Invalid.json */,
+				B3C20D192835435C00C95E3D /* LoadPhotos_Valid.json */,
+				B3C20D282836675F00C95E3D /* Mockable.swift */,
+			);
+			path = Response;
+			sourceTree = "<group>";
+		};
+		B3C20D1B283543FD00C95E3D /* Interactor */ = {
+			isa = PBXGroup;
+			children = (
+				B3C20D1E2835445100C95E3D /* MockValidAndInValidPhotoListInteractor.swift */,
+			);
+			path = Interactor;
+			sourceTree = "<group>";
+		};
+		B3C20D20283545B000C95E3D /* MockData */ = {
+			isa = PBXGroup;
+			children = (
+				B3C20D21283545C400C95E3D /* MockData.swift */,
+			);
+			path = MockData;
+			sourceTree = "<group>";
+		};
+		B3C20D232835486600C95E3D /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				B3C20D162835431300C95E3D /* Response */,
+				B3C20D242835487800C95E3D /* MockAPIService.swift */,
+				B3C20D2A28366CF000C95E3D /* PhotosListTestServices.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		B3C20D2C283680C700C95E3D /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				B3C20D0D2835415100C95E3D /* photosListViewModelTests.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
 		D4F948218F0B3D8B86E958DB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
 				D310EBA5947A5708B7F5CC48 /* Pods-photosList.debug.xcconfig */,
 				4185500E3FA509B167D68CA4 /* Pods-photosList.release.xcconfig */,
+				1404DFDA2B74850827FCA5CF /* Pods-photosListTests.debug.xcconfig */,
+				8335126EC2CCA8D429124B5B /* Pods-photosListTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -349,6 +464,25 @@
 			productReference = B38B0E1328341A7700E1E730 /* photosList.app */;
 			productType = "com.apple.product-type.application";
 		};
+		B3C20D0A2835415100C95E3D /* photosListTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B3C20D112835415100C95E3D /* Build configuration list for PBXNativeTarget "photosListTests" */;
+			buildPhases = (
+				BBC19A951F274F4CC2FED1B0 /* [CP] Check Pods Manifest.lock */,
+				B3C20D072835415100C95E3D /* Sources */,
+				B3C20D082835415100C95E3D /* Frameworks */,
+				B3C20D092835415100C95E3D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B3C20D102835415100C95E3D /* PBXTargetDependency */,
+			);
+			name = photosListTests;
+			productName = photosListTests;
+			productReference = B3C20D0B2835415100C95E3D /* photosListTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -361,6 +495,10 @@
 				TargetAttributes = {
 					B38B0E1228341A7700E1E730 = {
 						CreatedOnToolsVersion = 13.2.1;
+					};
+					B3C20D0A2835415100C95E3D = {
+						CreatedOnToolsVersion = 13.2.1;
+						TestTargetID = B38B0E1228341A7700E1E730;
 					};
 				};
 			};
@@ -378,6 +516,7 @@
 			projectRoot = "";
 			targets = (
 				B38B0E1228341A7700E1E730 /* photosList */,
+				B3C20D0A2835415100C95E3D /* photosListTests */,
 			);
 		};
 /* End PBXProject section */
@@ -392,6 +531,15 @@
 				B31263D628344D8600D1B0CB /* MainView.xib in Resources */,
 				B38B0E2328341A7900E1E730 /* LaunchScreen.storyboard in Resources */,
 				B38B0E2028341A7900E1E730 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B3C20D092835415100C95E3D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B3C20D1A2835435C00C95E3D /* LoadPhotos_Valid.json in Resources */,
+				B3C20D182835434700C95E3D /* LoadPhotos_Invalid.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -437,6 +585,28 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-photosList/Pods-photosList-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+		BBC19A951F274F4CC2FED1B0 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-photosListTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -468,7 +638,28 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B3C20D072835415100C95E3D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B3C20D2B28366CF000C95E3D /* PhotosListTestServices.swift in Sources */,
+				B3C20D252835487800C95E3D /* MockAPIService.swift in Sources */,
+				B3C20D292836675F00C95E3D /* Mockable.swift in Sources */,
+				B3C20D0E2835415100C95E3D /* photosListViewModelTests.swift in Sources */,
+				B3C20D22283545C400C95E3D /* MockData.swift in Sources */,
+				B3C20D1F2835445100C95E3D /* MockValidAndInValidPhotoListInteractor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B3C20D102835415100C95E3D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B38B0E1228341A7700E1E730 /* photosList */;
+			targetProxy = B3C20D0F2835415100C95E3D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		B38B0E2128341A7900E1E730 /* LaunchScreen.storyboard */ = {
@@ -619,7 +810,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.M.photosList;
+				PRODUCT_BUNDLE_IDENTIFIER = com.m.photosList;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -648,11 +839,49 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.M.photosList;
+				PRODUCT_BUNDLE_IDENTIFIER = com.m.photosList;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B3C20D122835415100C95E3D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1404DFDA2B74850827FCA5CF /* Pods-photosListTests.debug.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = X6557SVC87;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = M.photosListTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/photosList.app/photosList";
+			};
+			name = Debug;
+		};
+		B3C20D132835415100C95E3D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8335126EC2CCA8D429124B5B /* Pods-photosListTests.release.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = X6557SVC87;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = M.photosListTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/photosList.app/photosList";
 			};
 			name = Release;
 		};
@@ -673,6 +902,15 @@
 			buildConfigurations = (
 				B38B0E2828341A7900E1E730 /* Debug */,
 				B38B0E2928341A7900E1E730 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B3C20D112835415100C95E3D /* Build configuration list for PBXNativeTarget "photosListTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B3C20D122835415100C95E3D /* Debug */,
+				B3C20D132835415100C95E3D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

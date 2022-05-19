@@ -35,8 +35,10 @@ extension SortedPhotos: SortedPhotosProtocol {
                     if let loadedData = try? decoder.decode([String: [photo]].self, from: json) {
                         completion(loadedData[searchKey], nil)
                     } else {
-                        completion(nil, "Not Found")
+                        completion(nil, "Not able to decode")
                     }
+                } else {
+                    completion(nil, "Not Found in Sorted result and there is no connection")
                 }
             }
         }
