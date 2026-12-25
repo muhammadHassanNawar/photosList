@@ -1,0 +1,7 @@
+// Base configuration of the app target.
+
+// Empty by default: the app then searches Openverse, which needs no key.
+FLICKR_API_KEY =
+
+// Optional and ignored by git. Copy Secrets.example.xcconfig to create it.
+#include? "Secrets.xcconfig"
