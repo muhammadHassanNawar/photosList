@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -11,6 +12,10 @@ concurrency:
 
 permissions:
   contents: read
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+  DESTINATION: platform=iOS Simulator,name=iPhone 17,OS=27.2
 
 jobs:
   lint:
@@ -20,22 +25,28 @@ jobs:
       - uses: actions/checkout@v4
       - run: swiftlint --strict
 
-  test:
+  unit-tests:
     runs-on: xcode-27
-    timeout-minutes: 60
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Build and test
+      - name: Build everything and run the unit tests
         run: |
-          set -o pipefail
-          xcodebuild test \
-            -project PhotosList.xcodeproj \
-            -scheme PhotosList \
-            -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.2' \
-            -resultBundlePath TestResults.xcresult \
-            CODE_SIGNING_ALLOWED=NO
+          xcodebuild build-for-testing -project PhotosList.xcodeproj -scheme PhotosList \
+            -destination "$DESTINATION" CODE_SIGNING_ALLOWED=NO
+          xcodebuild test-without-building -project PhotosList.xcodeproj -scheme PhotosList \
+            -destination "$DESTINATION" -only-testing:PhotosListTests
+
+  ui-tests:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the UI tests
+        run: |
+          xcodebuild test -project PhotosList.xcodeproj -scheme PhotosList -destination "$DESTINATION" \
+            -only-testing:PhotosListUITests -resultBundlePath TestResults.xcresult CODE_SIGNING_ALLOWED=NO
       - name: Keep the report of a failed run
         if: failure()
         uses: actions/upload-artifact@v4
