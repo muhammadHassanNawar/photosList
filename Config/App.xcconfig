@@ -1,7 +1,10 @@
-// Base configuration of the app target.
+// Base configuration of every target.
 
-// Empty by default: the app then searches Openverse, which needs no key.
+// Empty by default: the app then needs no key. For developers only, see the README.
 FLICKR_API_KEY =
+
+// Empty by default: simulators need no team. Set yours in Secrets.xcconfig to run on a device.
+DEVELOPMENT_TEAM =
 
 // Optional and ignored by git. Copy Secrets.example.xcconfig to create it.
 #include? "Secrets.xcconfig"
