@@ -8,13 +8,13 @@
 import Foundation
 
 /// Describes a GET request that returns JSON.
-struct Endpoint: Equatable {
+struct Endpoint: Equatable, Sendable {
     let url: URL
     let parameters: [String: String]
 }
 
-/// Hides the HTTP library from the rest of the app.
-protocol NetworkingInterface {
+/// Hides the HTTP client from the rest of the app.
+protocol NetworkingInterface: Sendable {
     /// - Throws: `NetworkError`, or `CancellationError` when the surrounding task is cancelled.
-    func request<Response: Decodable>(_ endpoint: Endpoint) async throws -> Response
+    func request<Response: Decodable & Sendable>(_ endpoint: Endpoint) async throws -> Response
 }

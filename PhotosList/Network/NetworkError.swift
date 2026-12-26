@@ -5,7 +5,7 @@
 
 import Foundation
 
-enum NetworkError: Error, Equatable {
+enum NetworkError: Error, Equatable, Sendable {
     case offline
     case timedOut
     /// The connection works, but the server could not be found or did not answer.

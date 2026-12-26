@@ -1,21 +1,11 @@
 //
-//  Photo.swift
+//  PhotosPage.swift
 //  PhotosList
-//
-//  Created by Mohamed Hassan Nawar on 17/05/2022.
 //
 
 import Foundation
 
-struct Photo: Codable, Equatable {
-    let id: String
-    let title: String
-    let imageURL: URL
-    /// Credit line required by the photo's licence, when the source provides one.
-    let attribution: String?
-}
-
-struct PhotosPage: Equatable {
+struct PhotosPage: Equatable, Sendable {
     let photos: [Photo]
     let page: Int
     let totalPages: Int
@@ -26,7 +16,7 @@ struct PhotosPage: Equatable {
 }
 
 /// A temporary failure for which saved photos are shown instead of an error.
-enum SavedReason: Equatable {
+enum SavedReason: Equatable, Sendable {
     case offline
     case timedOut
     case unreachable

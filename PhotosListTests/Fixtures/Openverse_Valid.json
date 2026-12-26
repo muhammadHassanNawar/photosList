@@ -1,22 +1,44 @@
 {
-    "result_count": 240,
-    "page_count": 12,
-    "page_size": 20,
-    "page": 1,
-    "results": [
-        {
-            "id": "de42d499-d660-47b4-b203-28d5589c31d2",
-            "title": "Cat bliss",
-            "url": "https://live.staticflickr.com/2706/5840168826_486f364c6c_b.jpg",
-            "creator": "@Doug88888",
-            "license": "by-nc-sa",
-            "attribution": "\"Cat bliss\" by @Doug88888 is licensed under CC BY-NC-SA 2.0."
-        },
-        {
-            "id": "1c5442f6-6bb6-4ab7-b603-f598e7579dd2",
-            "title": null,
-            "url": "https://live.staticflickr.com/3313/3481540500_c846c62863_b.jpg",
-            "attribution": null
-        }
-    ]
+  "result_count": 240,
+  "page_count": 12,
+  "page_size": 20,
+  "page": 1,
+  "results": [
+    {
+      "id": "f561777d-24ea-483f-9cf8-f17aa1fd6aa3",
+      "title": "Mountains",
+      "foreign_landing_url": "https://www.flickr.com/photos/22178197@N00/16129656628",
+      "url": "https://live.staticflickr.com/7539/16129656628_ddd1db38c2_b.jpg",
+      "creator": "Kamil Porembiński",
+      "creator_url": "https://www.flickr.com/photos/22178197@N00",
+      "license": "by-sa",
+      "license_version": "2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "provider": "flickr",
+      "source": "flickr",
+      "category": null,
+      "filesize": null,
+      "filetype": null,
+      "attribution": "\"Mountains\" by Kamil Porembiński is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.",
+      "mature": false,
+      "height": 680,
+      "width": 1024,
+      "thumbnail": "https://api.openverse.org/v1/images/f561777d-24ea-483f-9cf8-f17aa1fd6aa3/thumb/"
+    },
+    {
+      "id": "1c5442f6-6bb6-4ab7-b603-f598e7579dd2",
+      "title": null,
+      "foreign_landing_url": null,
+      "url": "https://live.staticflickr.com/3313/3481540500_c846c62863_b.jpg",
+      "creator": null,
+      "creator_url": null,
+      "license": null,
+      "license_version": null,
+      "license_url": null,
+      "attribution": null,
+      "height": null,
+      "width": null,
+      "thumbnail": null
+    }
+  ]
 }

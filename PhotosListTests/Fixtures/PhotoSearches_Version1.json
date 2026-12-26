@@ -1,0 +1,13 @@
+[
+  {
+    "query": "cats",
+    "photos": [
+      {
+        "id": "de42d499-d660-47b4-b203-28d5589c31d2",
+        "title": "Cat bliss",
+        "imageURL": "https://live.staticflickr.com/2706/5840168826_486f364c6c_b.jpg",
+        "attribution": "\"Cat bliss\" by @Doug88888 is licensed under CC BY-NC-SA 2.0."
+      }
+    ]
+  }
+]
