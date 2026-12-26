@@ -38,7 +38,7 @@ final class PhotosListViewModelTests: XCTestCase {
 
         await search("cats")
 
-        XCTAssertEqual(states, [.idle, .loading, .loaded(isOffline: false)])
+        XCTAssertEqual(states, [.idle, .loading, .loaded(savedReason: nil)])
         XCTAssertEqual(sut.numberOfPhotos, 2)
     }
 
@@ -70,15 +70,15 @@ final class PhotosListViewModelTests: XCTestCase {
 
         await search("cats")
 
-        XCTAssertEqual(states.last, .failed(message: "Invalid API Key"))
+        XCTAssertEqual(states.last, .failed(.firstPage(NetworkError.service(message: "Invalid API Key"))))
     }
 
-    func testSearch_withSavedResults_isMarkedOffline() async {
-        interactor.results[1] = .success(PhotosPage(photos: [.stub("a")], page: 1, totalPages: 1, isOffline: true))
+    func testSearch_withSavedResults_keepsTheReason() async {
+        interactor.results[1] = .success(PhotosPage(photos: [.stub("a")], page: 1, totalPages: 1, savedReason: .offline))
 
         await search("cats")
 
-        XCTAssertEqual(states.last, .loaded(isOffline: true))
+        XCTAssertEqual(states.last, .loaded(savedReason: .offline))
     }
 
     func testNewSearch_replacesPreviousPhotos() async {
@@ -89,6 +89,18 @@ final class PhotosListViewModelTests: XCTestCase {
         await search("dogs")
 
         XCTAssertEqual(sut.numberOfPhotos, 1)
+    }
+
+    func testRetry_repeatsTheSameSearch() async {
+        interactor.results[1] = .failure(NetworkError.timedOut)
+        await search("cats")
+        interactor.results[1] = page(1, of: 1, ids: "a")
+
+        sut.retrySearch()
+        await finishLoading()
+
+        XCTAssertEqual(interactor.requests.map(\.query), ["cats", "cats"])
+        XCTAssertEqual(states.last, .loaded(savedReason: nil))
     }
 
     // MARK: - Out-of-date answers
@@ -167,18 +179,64 @@ final class PhotosListViewModelTests: XCTestCase {
         XCTAssertEqual(interactor.requests.map(\.page), [1, 2])
     }
 
-    func testNextPageFailure_keepsPhotosAndRetriesTheSamePage() async {
+    func testNextPageFailure_keepsPhotosAndLoadsAgainOnlyWhenAsked() async {
         interactor.results = [1: page(1, of: 2, ids: "a"), 2: .failure(NetworkError.rateLimited)]
+        await search("cats")
+        await display(0)
+        XCTAssertEqual(sut.numberOfPhotos, 1)
+        XCTAssertEqual(states.last, .nextPageFailed(.nextPage(NetworkError.rateLimited)))
+
+        await display(0)
+        XCTAssertEqual(interactor.requests.map(\.page), [1, 2], "Scrolling must not repeat a failed page")
+
+        interactor.results[2] = page(2, of: 2, ids: "b")
+        sut.loadNextPage()
+        await finishLoading()
+        XCTAssertEqual(interactor.requests.map(\.page), [1, 2, 2])
+        XCTAssertEqual(sut.numberOfPhotos, 2)
+    }
+
+    func testPageOfRepeats_loadsTheNextPageAtOnce() async {
+        interactor.results = [1: page(1, of: 3, ids: "a"), 2: page(2, of: 3, ids: "a"), 3: page(3, of: 3, ids: "b")]
         await search("cats")
 
         await display(0)
-        XCTAssertEqual(sut.numberOfPhotos, 1)
-        XCTAssertEqual(states.last, .nextPageFailed(message: NetworkError.rateLimited.localizedDescription))
 
-        interactor.results[2] = page(2, of: 2, ids: "b")
-        await display(0)
-        XCTAssertEqual(interactor.requests.map(\.page), [1, 2, 2])
+        XCTAssertEqual(interactor.requests.map(\.page), [1, 2, 3])
         XCTAssertEqual(sut.numberOfPhotos, 2)
+    }
+
+    func testManyPagesOfRepeats_stopAfterThreeAndAsk() async {
+        interactor.results = Dictionary(uniqueKeysWithValues: (1...9).map { ($0, page($0, of: 9, ids: "a")) })
+        await search("cats")
+
+        await display(0)
+        XCTAssertEqual(interactor.requests.map(\.page), [1, 2, 3, 4, 5], "Page 2, then three more in a row")
+        XCTAssertEqual(states.last, .canLoadMore)
+
+        interactor.results[6] = page(6, of: 9, ids: "b")
+        sut.loadNextPage()
+        await finishLoading()
+        XCTAssertEqual(sut.numberOfPhotos, 2)
+        XCTAssertEqual(states.last, .loaded(savedReason: nil))
+    }
+
+    func testEmptyFirstPage_withMorePages_loadsTheNextPage() async {
+        interactor.results = [1: page(1, of: 2), 2: page(2, of: 2, ids: "a")]
+
+        await search("cats")
+
+        XCTAssertEqual(interactor.requests.map(\.page), [1, 2])
+        XCTAssertEqual(states, [.idle, .loading, .loaded(savedReason: nil)])
+    }
+
+    func testOnlyEmptyPages_stopAfterThreeAndAsk() async {
+        interactor.results = Dictionary(uniqueKeysWithValues: (1...9).map { ($0, page($0, of: 9)) })
+
+        await search("cats")
+
+        XCTAssertEqual(interactor.requests.map(\.page), [1, 2, 3, 4])
+        XCTAssertEqual(states.last, .canLoadMore)
     }
 
     // MARK: - Cells and selection
@@ -214,12 +272,19 @@ final class PhotosListViewModelTests: XCTestCase {
 
     private func search(_ text: String) async {
         sut.search(for: text)
-        await sut.loadTask?.value
+        await finishLoading()
     }
 
     private func display(_ index: Int) async {
         sut.willDisplayPhoto(at: index)
-        await sut.loadTask?.value
+        await finishLoading()
+    }
+
+    /// One load can start the next, so this waits until none is left.
+    private func finishLoading() async {
+        while let task = sut.loadTask {
+            await task.value
+        }
     }
 
     private func page(_ page: Int, of total: Int, ids: String...) -> Result<PhotosPage, Error> {

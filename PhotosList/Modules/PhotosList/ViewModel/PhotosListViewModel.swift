@@ -11,12 +11,14 @@ import Foundation
 enum PhotosListState: Equatable {
     case idle
     case loading
-    case loaded(isOffline: Bool)
+    case loaded(savedReason: SavedReason?)
     case loadingNextPage
+    /// Several pages in a row had nothing new. Loading goes on only when the user asks for it.
+    case canLoadMore
     case empty(query: String)
-    case failed(message: String)
+    case failed(ErrorMessage)
     /// The photos already on screen are kept.
-    case nextPageFailed(message: String)
+    case nextPageFailed(ErrorMessage)
 }
 
 struct PhotoCellModel: Equatable {
@@ -32,13 +34,17 @@ protocol PhotosListViewModelProtocol: AnyObject {
     func cellModel(at index: Int) -> PhotoCellModel?
     func search(for text: String)
     func cancelSearch()
+    func retrySearch()
     func willDisplayPhoto(at index: Int)
+    func loadNextPage()
     func didSelectPhoto(at index: Int)
 }
 
 @MainActor
 final class PhotosListViewModel {
     private static let bannerInterval = 5
+    /// How many pages without new photos are skipped before asking the user.
+    private static let maxSkippedPages = 3
 
     private let interactor: PhotosListInteractorProtocol
     private let wireframe: PhotosListWireframeProtocol
@@ -47,6 +53,7 @@ final class PhotosListViewModel {
     private var photos: [Photo] = []
     private var query = ""
     private var lastPage: PhotosPage?
+    private var skippedPages = 0
     /// The request in progress. Readable so that tests can wait for it.
     private(set) var loadTask: Task<Void, Never>?
 
@@ -64,6 +71,7 @@ final class PhotosListViewModel {
         loadTask?.cancel()
         loadTask = nil
         lastPage = nil
+        skippedPages = 0
         photos = []
         self.query = query
     }
@@ -87,19 +95,34 @@ final class PhotosListViewModel {
         loadTask = nil
         switch result {
         case .success(let loadedPage):
-            lastPage = loadedPage
-            appendNewPhotos(loadedPage.photos)
-            state.send(photos.isEmpty ? .empty(query: query) : .loaded(isOffline: loadedPage.isOffline))
+            didLoad(loadedPage)
         case .failure(let error):
-            let message = error.localizedDescription
-            state.send(page == 1 ? .failed(message: message) : .nextPageFailed(message: message))
+            state.send(photos.isEmpty ? .failed(.firstPage(error)) : .nextPageFailed(.nextPage(error)))
+        }
+    }
+
+    private func didLoad(_ loadedPage: PhotosPage) {
+        lastPage = loadedPage
+        let hasNewPhotos = appendNewPhotos(loadedPage.photos)
+        if hasNewPhotos || !loadedPage.hasNextPage {
+            skippedPages = 0
+            state.send(photos.isEmpty ? .empty(query: query) : .loaded(savedReason: loadedPage.savedReason))
+        } else if skippedPages < Self.maxSkippedPages {
+            skippedPages += 1
+            load(page: loadedPage.page + 1)
+        } else {
+            skippedPages = 0
+            state.send(.canLoadMore)
         }
     }
 
     /// Results can shift between requests, so a later page may repeat photos from an earlier one.
-    private func appendNewPhotos(_ newPhotos: [Photo]) {
+    /// - Returns: `true` if at least one photo was new.
+    private func appendNewPhotos(_ newPhotos: [Photo]) -> Bool {
         var knownIDs = Set(photos.map(\.id))
-        photos += newPhotos.filter { knownIDs.insert($0.id).inserted }
+        let added = newPhotos.filter { knownIDs.insert($0.id).inserted }
+        photos += added
+        return !added.isEmpty
     }
 }
 
@@ -130,9 +153,19 @@ extension PhotosListViewModel: PhotosListViewModelProtocol {
         state.send(.idle)
     }
 
+    func retrySearch() {
+        search(for: query)
+    }
+
     func willDisplayPhoto(at index: Int) {
-        guard index == photos.count - 1, loadTask == nil, let lastPage, lastPage.hasNextPage else { return }
-        state.send(.loadingNextPage)
+        // After a failure, only the user's tap loads again.
+        guard index == photos.count - 1, case .loaded = state.value else { return }
+        loadNextPage()
+    }
+
+    func loadNextPage() {
+        guard loadTask == nil, let lastPage, lastPage.hasNextPage else { return }
+        state.send(photos.isEmpty ? .loading : .loadingNextPage)
         load(page: lastPage.page + 1)
     }
 
