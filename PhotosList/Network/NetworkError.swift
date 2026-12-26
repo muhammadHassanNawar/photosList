@@ -7,41 +7,44 @@ import Foundation
 
 enum NetworkError: Error, Equatable {
     case offline
+    case timedOut
+    /// The connection works, but the server could not be found or did not answer.
+    case unreachable
+    case insecureConnection
     case rateLimited
+    /// A failure on the server's side (5xx).
     case server(statusCode: Int)
+    /// The server refused this request (4xx), so repeating it cannot help.
+    case rejected(statusCode: Int)
     case invalidResponse
-    /// The service answered, but refused the request.
+    /// The service answered, but refused the request with a reason.
     case service(message: String)
     case unknown
 
     init(_ error: URLError) {
         switch error.code {
-        case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed, .internationalRoamingOff:
+        case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed, .internationalRoamingOff, .callIsActive:
             self = .offline
+        case .timedOut:
+            self = .timedOut
+        case .cannotFindHost, .cannotConnectToHost, .dnsLookupFailed:
+            self = .unreachable
+        case .secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate,
+             .serverCertificateNotYetValid, .serverCertificateHasUnknownRoot, .clientCertificateRejected,
+             .clientCertificateRequired, .appTransportSecurityRequiresSecureConnection:
+            self = .insecureConnection
+        case .badServerResponse, .cannotParseResponse, .cannotDecodeRawData, .cannotDecodeContentData:
+            self = .invalidResponse
         default:
             self = .unknown
         }
     }
 
     init(statusCode: Int) {
-        self = statusCode == 429 ? .rateLimited : .server(statusCode: statusCode)
-    }
-}
-
-extension NetworkError: LocalizedError {
-    var errorDescription: String? {
-        switch self {
-        case .offline:
-            return NSLocalizedString("You appear to be offline, and there are no saved results for this search.",
-                                     comment: "Offline error")
-        case .rateLimited:
-            return NSLocalizedString("Too many searches in a short time. Please wait a moment and try again.",
-                                     comment: "Rate limit error")
-        case .server, .invalidResponse, .unknown:
-            return NSLocalizedString("Something went wrong while loading photos. Please try again.",
-                                     comment: "Generic error")
-        case .service(let message):
-            return message
+        switch statusCode {
+        case 429: self = .rateLimited
+        case 400..<500: self = .rejected(statusCode: statusCode)
+        default: self = .server(statusCode: statusCode)
         }
     }
 }

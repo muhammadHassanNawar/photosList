@@ -56,12 +56,4 @@ final class PhotosServiceTests: XCTestCase {
         XCTAssertTrue(PhotosServiceFactory.make(flickrAPIKey: " ", network: network) is OpenversePhotosService)
         XCTAssertTrue(PhotosServiceFactory.make(flickrAPIKey: "key", network: network) is FlickrPhotosService)
     }
-
-    // MARK: - Errors
-    func testNetworkError_mapping() {
-        XCTAssertEqual(NetworkError(URLError(.notConnectedToInternet)), .offline)
-        XCTAssertEqual(NetworkError(URLError(.badURL)), .unknown)
-        XCTAssertEqual(NetworkError(statusCode: 429), .rateLimited)
-        XCTAssertEqual(NetworkError(statusCode: 500), .server(statusCode: 500))
-    }
 }

@@ -76,3 +76,33 @@ final class MockNetwork: NetworkingInterface {
         return try JSONDecoder().decode(Response.self, from: data)
     }
 }
+
+/// Holds every save until it is opened, and records the order in which they happen.
+actor GatedCache: PhotosCacheProtocol {
+    private(set) var log: [String] = []
+    private var isOpen = false
+    private var waiting: [CheckedContinuation<Void, Never>] = []
+
+    func open() {
+        isOpen = true
+        waiting.forEach { $0.resume() }
+        waiting = []
+    }
+
+    func photos(for query: String) -> [Photo]? { nil }
+
+    func store(_ photos: [Photo], for query: String) async {
+        await waitUntilOpen()
+        log.append("store " + photos.map(\.id).joined())
+    }
+
+    func append(_ photos: [Photo], for query: String) async {
+        await waitUntilOpen()
+        log.append("append " + photos.map(\.id).joined())
+    }
+
+    private func waitUntilOpen() async {
+        guard !isOpen else { return }
+        await withCheckedContinuation { waiting.append($0) }
+    }
+}

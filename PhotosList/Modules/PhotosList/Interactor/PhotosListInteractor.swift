@@ -11,10 +11,12 @@ protocol PhotosListInteractorProtocol {
     func loadPhotos(query: String, page: Int) async throws -> PhotosPage
 }
 
-/// Loads photos from the remote service, saving them so the same search still works offline.
-final class PhotosListInteractor: PhotosListInteractorProtocol {
+/// Loads photos from the remote service, saving them so the same search still works when it cannot answer.
+actor PhotosListInteractor: PhotosListInteractorProtocol {
     private let service: PhotosServiceProtocol
     private let cache: PhotosCacheProtocol
+    /// The last save in the queue. Each save waits for the one before it, so they keep their order.
+    private var lastSave: Task<Void, Never>?
 
     init(service: PhotosServiceProtocol, cache: PhotosCacheProtocol) {
         self.service = service
@@ -24,19 +26,29 @@ final class PhotosListInteractor: PhotosListInteractorProtocol {
     func loadPhotos(query: String, page: Int) async throws -> PhotosPage {
         do {
             let result = try await service.searchPhotos(query: query, page: page)
-            await save(result, for: query)
+            save(result, for: query)
             return result
-        } catch NetworkError.offline where page == 1 {
-            guard let saved = await cache.photos(for: query), !saved.isEmpty else { throw NetworkError.offline }
-            return PhotosPage(photos: saved, page: 1, totalPages: 1, isOffline: true)
+        } catch let error as NetworkError where page == 1 {
+            guard let reason = SavedReason(error) else { throw error }
+            await waitForSaves()
+            guard let saved = await cache.photos(for: query), !saved.isEmpty else { throw error }
+            return PhotosPage(photos: saved, page: 1, totalPages: 1, savedReason: reason)
         }
     }
 
-    private func save(_ result: PhotosPage, for query: String) async {
-        if result.page == 1 {
-            await cache.store(result.photos, for: query)
-        } else {
-            await cache.append(result.photos, for: query)
+    /// Returns when every photo loaded so far has been saved.
+    func waitForSaves() async {
+        await lastSave?.value
+    }
+
+    private func save(_ result: PhotosPage, for query: String) {
+        lastSave = Task { [cache, previous = lastSave] in
+            await previous?.value
+            if result.page == 1 {
+                await cache.store(result.photos, for: query)
+            } else {
+                await cache.append(result.photos, for: query)
+            }
         }
     }
 }

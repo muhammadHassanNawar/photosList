@@ -25,6 +25,7 @@ final class PhotosListInteractorTests: XCTestCase {
         super.tearDown()
     }
 
+    // MARK: - Saved photos
     func testOffline_returnsPhotosSavedByEarlierPages() async throws {
         try await load(page: 1, ids: "a")
         try await load(page: 2, ids: "b")
@@ -33,26 +34,96 @@ final class PhotosListInteractorTests: XCTestCase {
         let result = try await sut.loadPhotos(query: "Cats ", page: 1)
 
         XCTAssertEqual(result.photos.map(\.id), ["a", "b"])
-        XCTAssertTrue(result.isOffline)
+        XCTAssertEqual(result.savedReason, .offline)
         XCTAssertFalse(result.hasNextPage)
     }
 
-    func testOffline_withoutSavedPhotos_fails() async {
-        service.result = .failure(NetworkError.offline)
-        await assertFails(with: .offline, page: 1)
+    func testTemporaryFailures_showSavedPhotosWithTheirReason() async throws {
+        try await load(page: 1, ids: "a")
+
+        for (error, reason) in Self.temporaryFailures {
+            service.result = .failure(error)
+            let result = try await sut.loadPhotos(query: "cats", page: 1)
+            XCTAssertEqual(result.photos.map(\.id), ["a"], "\(error)")
+            XCTAssertEqual(result.savedReason, reason, "\(error)")
+        }
     }
 
-    func testOffline_onLaterPage_failsInsteadOfRepeatingSavedPhotos() async throws {
+    func testTemporaryFailures_withoutSavedPhotos_keepTheirError() async {
+        for (error, _) in Self.temporaryFailures {
+            service.result = .failure(error)
+            await assertFails(with: error, page: 1)
+        }
+    }
+
+    func testTemporaryFailure_onLaterPage_doesNotRepeatSavedPhotos() async throws {
         try await load(page: 1, ids: "a")
         service.result = .failure(NetworkError.offline)
         await assertFails(with: .offline, page: 2)
     }
 
-    func testOtherErrors_areNotHiddenBySavedPhotos() async throws {
+    func testFailuresTheUserMustSee_areNotHiddenBySavedPhotos() async throws {
         try await load(page: 1, ids: "a")
-        service.result = .failure(NetworkError.rateLimited)
-        await assertFails(with: .rateLimited, page: 1)
+        let failures: [NetworkError] = [
+            .service(message: "Invalid API Key"), .rejected(statusCode: 401), .insecureConnection, .invalidResponse
+        ]
+        for error in failures {
+            service.result = .failure(error)
+            await assertFails(with: error, page: 1)
+        }
     }
+
+    func testCancel_staysACancel() async throws {
+        try await load(page: 1, ids: "a")
+        service.result = .failure(CancellationError())
+        do {
+            _ = try await sut.loadPhotos(query: "cats", page: 1)
+            XCTFail("Expected a cancellation")
+        } catch {
+            XCTAssertTrue(error is CancellationError)
+        }
+    }
+
+    // MARK: - Saving
+    func testPhotos_areReturnedBeforeTheyAreSaved() async throws {
+        let cache = GatedCache()
+        let sut = PhotosListInteractor(service: service, cache: cache)
+        service.result = .success(PhotosPage(photos: [.stub("a")], page: 1, totalPages: 1))
+
+        let result = try await sut.loadPhotos(query: "cats", page: 1)
+        let savedBeforeOpening = await cache.log
+        await cache.open()
+        await sut.waitForSaves()
+        let savedAfterOpening = await cache.log
+
+        XCTAssertEqual(result.photos.map(\.id), ["a"])
+        XCTAssertEqual(savedBeforeOpening, [])
+        XCTAssertEqual(savedAfterOpening, ["store a"])
+    }
+
+    func testSaves_keepTheOrderOfThePages() async throws {
+        let cache = GatedCache()
+        let sut = PhotosListInteractor(service: service, cache: cache)
+        for (page, id) in [(1, "a"), (2, "b"), (3, "c")] {
+            service.result = .success(PhotosPage(photos: [.stub(id)], page: page, totalPages: 3))
+            _ = try await sut.loadPhotos(query: "cats", page: page)
+        }
+
+        await cache.open()
+        await sut.waitForSaves()
+        let log = await cache.log
+
+        XCTAssertEqual(log, ["store a", "append b", "append c"])
+    }
+
+    // MARK: - Helpers
+    private static let temporaryFailures: [(NetworkError, SavedReason)] = [
+        (.offline, .offline),
+        (NetworkError(URLError(.timedOut)), .timedOut),
+        (NetworkError(URLError(.cannotConnectToHost)), .unreachable),
+        (NetworkError(statusCode: 500), .serverProblem),
+        (NetworkError(statusCode: 429), .rateLimited)
+    ]
 
     private func load(page: Int, ids: String...) async throws {
         service.result = .success(PhotosPage(photos: ids.map { .stub($0) }, page: page, totalPages: 2))
