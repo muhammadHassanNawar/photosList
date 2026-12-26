@@ -5,16 +5,28 @@
       "comment" : "App name under the icon",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قائمة الصور"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Photos List"
           }
-        },
-        "ar" : {
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "قائمة الصور"
+            "state" : "new",
+            "value" : "PhotosList"
           }
         }
       }
@@ -23,16 +35,16 @@
       "comment" : "Permission text",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photos List adds only the photos you choose to save."
-          }
-        },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "تضيف «قائمة الصور» الصور التي تختار حفظها فقط."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos List adds only the photos you choose to save."
           }
         }
       }

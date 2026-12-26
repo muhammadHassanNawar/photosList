@@ -11,14 +11,17 @@ import UIKit
 final class PhotoCell: UICollectionViewCell {
     static let identifier = "PhotoCell"
 
-    @IBOutlet private weak var pictureView: UIImageView!
+    @IBOutlet private weak var pictureView: UIImageView! {
+        didSet {
+            pictureView.layer.cornerRadius = 12
+            pictureView.layer.cornerCurve = .continuous
+        }
+    }
     @IBOutlet private weak var titleLabel: UILabel!
     @IBOutlet private weak var authorLabel: UILabel!
 
-    override func awakeFromNib() {
-        super.awakeFromNib()
-        pictureView.layer.cornerRadius = 12
-        pictureView.layer.cornerCurve = .continuous
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
         isAccessibilityElement = true
         accessibilityTraits = [.image, .button]
     }
