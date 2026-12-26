@@ -5,12 +5,12 @@ Work in progress. Ticked items are finished and tested. This file is deleted at 
 Baseline at `bb69421`: 32 unit tests, 0 failures, 1 project warning (Xcode, iPhone 17 simulator, iOS 27.2, 26 December 2026).
 
 ## Phase 1: bugs
-- [ ] 1. Saved photos for every temporary failure
-- [ ] 2. Error view with "Try again"
-- [ ] 3. Last row with "Try again" for a failed page
-- [ ] 4. Separate offline texts
-- [ ] 5. Keep paging past repeated or empty pages
-- [ ] 6. Return photos before saving them
+- [x] 1. Saved photos for every temporary failure
+- [x] 2. Error view with "Try again"
+- [x] 3. Last row with "Try again" for a failed page
+- [x] 4. Separate offline texts
+- [x] 5. Keep paging past repeated or empty pages
+- [x] 6. Return photos before saving them
 - [ ] 7. Owner: cancel the old Flickr key on the Flickr website
 
 ## Phase 2: missing cases and features

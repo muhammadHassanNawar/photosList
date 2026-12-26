@@ -14,8 +14,9 @@ final class PhotosListViewController: UIViewController {
     @IBOutlet private weak var searchBar: UISearchBar!
     @IBOutlet private weak var photosTableView: UITableView!
 
-    private let messageLabel = UILabel()
+    private let messageView = MessageView()
     private let nextPageIndicator = UIActivityIndicatorView(style: .medium)
+    private let nextPageMessageView = MessageView()
     private let viewModel: PhotosListViewModelProtocol
     private var cancellables = Set<AnyCancellable>()
 
@@ -54,15 +55,9 @@ final class PhotosListViewController: UIViewController {
         photosTableView.separatorStyle = .none
         photosTableView.register(PhotoCell.self)
 
-        nextPageIndicator.frame.size.height = 60
-        photosTableView.tableFooterView = nextPageIndicator
-
-        messageLabel.font = .preferredFont(forTextStyle: .body)
-        messageLabel.adjustsFontForContentSizeCategory = true
-        messageLabel.textColor = .secondaryLabel
-        messageLabel.textAlignment = .center
-        messageLabel.numberOfLines = 0
-        photosTableView.backgroundView = messageLabel
+        messageView.onButtonTap = { [weak self] in self?.viewModel.retrySearch() }
+        photosTableView.backgroundView = messageView
+        nextPageMessageView.onButtonTap = { [weak self] in self?.viewModel.loadNextPage() }
     }
 
     // MARK: - Binding
@@ -75,33 +70,57 @@ final class PhotosListViewController: UIViewController {
     private func render(_ state: PhotosListState) {
         setAnimating(loadingView, state == .loading)
         setAnimating(nextPageIndicator, state == .loadingNextPage)
+        showFooter(for: state)
 
         switch state {
         case .idle:
-            showPhotos(message: NSLocalizedString("Search for something to see photos of it.", comment: "First launch"))
+            showPhotos(message: .init(text: Text.firstLaunch))
         case .loading:
             showPhotos()
-        case .loaded(let isOffline):
-            showPhotos(isOffline: isOffline)
+        case .loaded(let savedReason):
+            showPhotos(savedReason: savedReason)
         case .empty(let query):
-            let format = NSLocalizedString("No photos found for “%@”.", comment: "No results, with the search text")
-            showPhotos(message: String(format: format, query))
-        case .failed(let message):
-            showPhotos(message: message)
-        case .loadingNextPage:
+            showPhotos(message: .init(text: Text.noResults(for: query)))
+        case .failed(let error):
+            showPhotos(message: .init(title: error.title, text: error.nextStep, buttonTitle: Text.tryAgain))
+        case .loadingNextPage, .canLoadMore, .nextPageFailed:
             break
-        case .nextPageFailed(let message):
-            // No reload here: it would display the last row again and retry in a loop.
-            showMessageAlert(message)
         }
     }
 
-    private func showPhotos(message: String? = nil, isOffline: Bool = false) {
-        messageLabel.text = message
-        navigationItem.prompt = isOffline
-            ? NSLocalizedString("Offline: showing saved results", comment: "Offline notice")
-            : nil
+    private func showPhotos(message: MessageView.Content = .init(), savedReason: SavedReason? = nil) {
+        messageView.show(message)
+        navigationItem.prompt = savedReason.map(Text.savedNotice)
         photosTableView.reloadData()
+    }
+
+    private func showFooter(for state: PhotosListState) {
+        switch state {
+        case .loadingNextPage:
+            setFooter(nextPageIndicator, height: 60)
+        case .canLoadMore:
+            showFooterMessage(.init(buttonTitle: Text.loadMore))
+        case .nextPageFailed(let error):
+            showFooterMessage(.init(title: error.title, text: error.nextStep, buttonTitle: Text.tryAgain))
+        case .idle, .loading, .loaded, .empty, .failed:
+            photosTableView.tableFooterView = nil
+        }
+    }
+
+    private func showFooterMessage(_ content: MessageView.Content) {
+        nextPageMessageView.show(content)
+        let size = nextPageMessageView.systemLayoutSizeFitting(
+            CGSize(width: photosTableView.bounds.width, height: UIView.layoutFittingCompressedSize.height),
+            withHorizontalFittingPriority: .required,
+            verticalFittingPriority: .fittingSizeLevel
+        )
+        setFooter(nextPageMessageView, height: size.height)
+    }
+
+    /// The table reads a footer's height only when the footer is set.
+    private func setFooter(_ view: UIView, height: CGFloat) {
+        view.frame.size = CGSize(width: photosTableView.bounds.width, height: height)
+        photosTableView.tableFooterView = view
     }
 
     private func setAnimating(_ indicator: UIActivityIndicatorView, _ isAnimating: Bool) {
@@ -156,5 +175,28 @@ extension PhotosListViewController: UITableViewDataSource, UITableViewDelegate {
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         viewModel.didSelectPhoto(at: indexPath.row)
+    }
+}
+
+// MARK: - Texts
+private enum Text {
+    static let firstLaunch = NSLocalizedString("Search for something to see photos of it.", comment: "First launch")
+    static let tryAgain = NSLocalizedString("Try again", comment: "Button after a failure")
+    static let loadMore = NSLocalizedString("Load more", comment: "Button at the end of the list")
+
+    static func noResults(for query: String) -> String {
+        let format = NSLocalizedString("No photos found for “%@”.", comment: "No results, with the search text")
+        return String(format: format, query)
+    }
+
+    static func savedNotice(_ reason: SavedReason) -> String {
+        switch reason {
+        case .offline: return NSLocalizedString("Offline: showing saved photos", comment: "Saved photos notice")
+        case .timedOut: return NSLocalizedString("Slow connection: showing saved photos", comment: "Saved photos notice")
+        case .unreachable, .serverProblem:
+            return NSLocalizedString("Service unavailable: showing saved photos", comment: "Saved photos notice")
+        case .rateLimited:
+            return NSLocalizedString("Search limit reached: showing saved photos", comment: "Saved photos notice")
+        }
     }
 }
