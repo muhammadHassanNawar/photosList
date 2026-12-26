@@ -89,8 +89,10 @@ private struct OpenverseResponse: Decodable, Sendable {
                   creator: creator?.nonEmpty,
                   creatorURL: creatorURL.flatMap(URL.init(string:)),
                   pageURL: pageURL.flatMap(URL.init(string:)),
-                  license: license.map { License(name: Self.licenseName($0, version: licenseVersion),
-                                                 url: licenseURL.flatMap(URL.init(string:))) },
+                  license: license.map {
+                      License(name: Self.licenseName($0, version: licenseVersion),
+                              url: licenseURL.flatMap(URL.init(string:)))
+                  },
                   attribution: attribution)
         }
 

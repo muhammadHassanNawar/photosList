@@ -12,7 +12,7 @@ extension Photo {
     static func stub(_ id: String, title: String = "Title", creator: String? = "Author") -> Photo {
         Photo(id: id,
               title: title,
-              imageURL: URL(string: "https://example.com/\(id).jpg")!,
+              imageURL: URL(string: "https://example.com")!.appendingPathComponent(id + ".jpg"),
               thumbnailURL: URL(string: "https://example.com/\(id)-small.jpg"),
               creator: creator,
               license: License(name: "CC BY 2.0"))

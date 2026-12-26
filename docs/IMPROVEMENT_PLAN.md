@@ -14,19 +14,19 @@ Baseline at `bb69421`: 32 unit tests, 0 failures, 1 project warning (Xcode, iPho
 - [ ] 7. Owner: cancel the old Flickr key on the Flickr website
 
 ## Phase 2: missing cases and features
-- [ ] 1. URLSession adapter, Alamofire removed
-- [ ] 2. Swift 6 language mode
-- [ ] 3. Small pictures in the list, memory limit
-- [ ] 4. Credit and licence
-- [ ] 5. Zoom, swipe, share and save
-- [ ] 6. Refresh when the connection returns
-- [ ] 7. Recent searches
-- [ ] 8. Filters
-- [ ] 9. Favorites
-- [ ] 10. Light and dark mode
-- [ ] 11. Sample banner removed
-- [ ] 12. Flickr for developers only
-- [ ] 13. Wikimedia Commons backup, because Openverse allows 10 anonymous searches a day
+- [x] 1. URLSession adapter, Alamofire removed
+- [x] 2. Swift 6 language mode
+- [x] 3. Small pictures in the list, memory limit
+- [x] 4. Credit and licence
+- [x] 5. Zoom, swipe, share and save
+- [x] 6. Refresh when the connection returns
+- [x] 7. Recent searches
+- [x] 8. Filters
+- [x] 9. Favorites
+- [x] 10. Light and dark mode
+- [x] 11. Sample banner removed
+- [x] 12. Flickr for developers only
+- [x] 13. Wikimedia Commons backup, because Openverse allows 10 anonymous searches a day
 
 ## Phase 3: what reviewers expect
 - [ ] 1. GitHub Actions

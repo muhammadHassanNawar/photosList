@@ -62,6 +62,7 @@ final class URLSessionAdapterTests: XCTestCase {
     private static func request(_ answer: StubURLProtocol.Answer) async throws -> Greeting {
         let host = "\(UUID().uuidString.lowercased()).example.com"
         let adapter = URLSessionAdapter(session: StubURLProtocol.session(host: host, answer: answer))
-        return try await adapter.request(Endpoint(url: URL(string: "https://\(host)/")!, parameters: [:]))
+        let url = try XCTUnwrap(URL(string: "https://\(host)/"))
+        return try await adapter.request(Endpoint(url: url, parameters: [:]))
     }
 }

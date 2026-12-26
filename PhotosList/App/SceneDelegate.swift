@@ -13,7 +13,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = scene as? UIWindowScene else { return }
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = PhotosListModule.build()
+        window.rootViewController = PhotosListModule.build(dependencies: .forThisLaunch())
         window.makeKeyAndVisible()
         self.window = window
     }

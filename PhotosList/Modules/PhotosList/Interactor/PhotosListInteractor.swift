@@ -7,8 +7,8 @@
 
 import Foundation
 
-protocol PhotosListInteractorProtocol {
-    func loadPhotos(query: String, page: Int) async throws -> PhotosPage
+protocol PhotosListInteractorProtocol: Sendable {
+    func loadPhotos(for search: PhotoSearch, page: Int) async throws -> PhotosPage
 }
 
 /// Loads photos from the remote service, saving them so the same search still works when it cannot answer.
@@ -23,15 +23,15 @@ actor PhotosListInteractor: PhotosListInteractorProtocol {
         self.cache = cache
     }
 
-    func loadPhotos(query: String, page: Int) async throws -> PhotosPage {
+    func loadPhotos(for search: PhotoSearch, page: Int) async throws -> PhotosPage {
         do {
-            let result = try await service.searchPhotos(query: query, page: page)
-            save(result, for: query)
+            let result = try await service.searchPhotos(search, page: page)
+            save(result, for: search)
             return result
         } catch let error as NetworkError where page == 1 {
             guard let reason = SavedReason(error) else { throw error }
             await waitForSaves()
-            guard let saved = await cache.photos(for: query), !saved.isEmpty else { throw error }
+            guard let saved = await cache.photos(for: search), !saved.isEmpty else { throw error }
             return PhotosPage(photos: saved, page: 1, totalPages: 1, savedReason: reason)
         }
     }
@@ -41,13 +41,13 @@ actor PhotosListInteractor: PhotosListInteractorProtocol {
         await lastSave?.value
     }
 
-    private func save(_ result: PhotosPage, for query: String) {
+    private func save(_ result: PhotosPage, for search: PhotoSearch) {
         lastSave = Task { [cache, previous = lastSave] in
             await previous?.value
             if result.page == 1 {
-                await cache.store(result.photos, for: query)
+                await cache.store(result.photos, for: search)
             } else {
-                await cache.append(result.photos, for: query)
+                await cache.append(result.photos, for: search)
             }
         }
     }

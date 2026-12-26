@@ -1,7 +1,10 @@
 // Base configuration of every target.
 
-// Empty by default: the app then needs no key. For developers only, see the README.
+// Empty by default: the app needs no key. For developers only, see the README.
 FLICKR_API_KEY =
+// Only debug builds contain the key, so it can never reach users.
+DEBUG_FLICKR_API_KEY =
+DEBUG_FLICKR_API_KEY[config=Debug] = $(FLICKR_API_KEY)
 
 // Empty by default: simulators need no team. Set yours in Secrets.xcconfig to run on a device.
 DEVELOPMENT_TEAM =

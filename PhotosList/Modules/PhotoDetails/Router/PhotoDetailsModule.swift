@@ -7,14 +7,30 @@
 
 import UIKit
 
-/// Creates the photo details screen and connects its layers.
+/// Creates the photo screen and connects its layers.
 @MainActor
 enum PhotoDetailsModule {
-    static func build(photo: Photo) -> UIViewController {
+    static func present(photos: [Photo], at index: Int, from presenter: UIViewController?, dependencies: AppDependencies) {
+        // Ignores a second tap made while the photo is still appearing.
+        guard let presenter, presenter.presentedViewController == nil,
+              let screen = build(photos: photos, index: index, dependencies: dependencies) else { return }
+        presenter.present(screen, animated: true)
+    }
+
+    private static func build(photos: [Photo], index: Int, dependencies: AppDependencies) -> UIViewController? {
         let wireframe = PhotoDetailsWireframe()
-        let viewModel = PhotoDetailsViewModel(photo: photo, wireframe: wireframe)
-        let viewController = PhotoDetailsViewController(viewModel: viewModel)
-        wireframe.viewController = viewController
-        return viewController
+        guard let viewModel = PhotoDetailsViewModel(photos: photos, index: index, dependencies: .init(
+            wireframe: wireframe,
+            favorites: dependencies.favorites,
+            pictures: dependencies.pictures,
+            library: dependencies.library,
+            tracker: dependencies.tracker
+        )) else { return nil }
+        let screen = PhotoDetailsViewController(viewModel: viewModel)
+        let navigationController = UINavigationController(rootViewController: screen)
+        // Full screen, so that the grid below appears again and shows removed favorites.
+        navigationController.modalPresentationStyle = .fullScreen
+        wireframe.viewController = navigationController
+        return navigationController
     }
 }

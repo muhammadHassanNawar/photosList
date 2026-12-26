@@ -39,6 +39,8 @@ final class MessageView: UIView {
     }
 
     private func setup() {
+        titleLabel.accessibilityTraits = .header
+        button.configuration?.titleAlignment = .center
         button.addAction(UIAction { [weak self] _ in self?.onButtonTap?() }, for: .touchUpInside)
 
         let stack = UIStackView(arrangedSubviews: [titleLabel, textLabel, button])
@@ -53,9 +55,11 @@ final class MessageView: UIView {
         NSLayoutConstraint.activate([
             stack.centerYAnchor.constraint(equalTo: centerYAnchor),
             stack.topAnchor.constraint(greaterThanOrEqualTo: layoutMarginsGuide.topAnchor, constant: 12),
-            stack.leadingAnchor.constraint(equalTo: layoutMarginsGuide.leadingAnchor, constant: 16),
-            layoutMarginsGuide.trailingAnchor.constraint(equalTo: stack.trailingAnchor, constant: 16),
+            stack.centerXAnchor.constraint(equalTo: centerXAnchor),
+            stack.leadingAnchor.constraint(greaterThanOrEqualTo: layoutMarginsGuide.leadingAnchor, constant: 8),
+            layoutMarginsGuide.trailingAnchor.constraint(greaterThanOrEqualTo: stack.trailingAnchor, constant: 8),
             button.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
+            stack.widthAnchor.constraint(lessThanOrEqualToConstant: 520),
             bottom
         ])
     }

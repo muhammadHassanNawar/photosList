@@ -29,9 +29,9 @@ final class PhotosListInteractorTests: XCTestCase {
     func testOffline_returnsPhotosSavedByEarlierPages() async throws {
         try await load(page: 1, ids: "a")
         try await load(page: 2, ids: "b")
-        service.result = .failure(NetworkError.offline)
+        await service.set(.failure(NetworkError.offline))
 
-        let result = try await sut.loadPhotos(query: "Cats ", page: 1)
+        let result = try await sut.loadPhotos(for: PhotoSearch(text: "Cats "), page: 1)
 
         XCTAssertEqual(result.photos.map(\.id), ["a", "b"])
         XCTAssertEqual(result.savedReason, .offline)
@@ -42,8 +42,8 @@ final class PhotosListInteractorTests: XCTestCase {
         try await load(page: 1, ids: "a")
 
         for (error, reason) in Self.temporaryFailures {
-            service.result = .failure(error)
-            let result = try await sut.loadPhotos(query: "cats", page: 1)
+            await service.set(.failure(error))
+            let result = try await sut.loadPhotos(for: PhotoSearch(text: "cats"), page: 1)
             XCTAssertEqual(result.photos.map(\.id), ["a"], "\(error)")
             XCTAssertEqual(result.savedReason, reason, "\(error)")
         }
@@ -51,14 +51,14 @@ final class PhotosListInteractorTests: XCTestCase {
 
     func testTemporaryFailures_withoutSavedPhotos_keepTheirError() async {
         for (error, _) in Self.temporaryFailures {
-            service.result = .failure(error)
+            await service.set(.failure(error))
             await assertFails(with: error, page: 1)
         }
     }
 
     func testTemporaryFailure_onLaterPage_doesNotRepeatSavedPhotos() async throws {
         try await load(page: 1, ids: "a")
-        service.result = .failure(NetworkError.offline)
+        await service.set(.failure(NetworkError.offline))
         await assertFails(with: .offline, page: 2)
     }
 
@@ -68,16 +68,16 @@ final class PhotosListInteractorTests: XCTestCase {
             .service(message: "Invalid API Key"), .rejected(statusCode: 401), .insecureConnection, .invalidResponse
         ]
         for error in failures {
-            service.result = .failure(error)
+            await service.set(.failure(error))
             await assertFails(with: error, page: 1)
         }
     }
 
     func testCancel_staysACancel() async throws {
         try await load(page: 1, ids: "a")
-        service.result = .failure(CancellationError())
+        await service.set(.failure(CancellationError()))
         do {
-            _ = try await sut.loadPhotos(query: "cats", page: 1)
+            _ = try await sut.loadPhotos(for: PhotoSearch(text: "cats"), page: 1)
             XCTFail("Expected a cancellation")
         } catch {
             XCTAssertTrue(error is CancellationError)
@@ -88,9 +88,9 @@ final class PhotosListInteractorTests: XCTestCase {
     func testPhotos_areReturnedBeforeTheyAreSaved() async throws {
         let cache = GatedCache()
         let sut = PhotosListInteractor(service: service, cache: cache)
-        service.result = .success(PhotosPage(photos: [.stub("a")], page: 1, totalPages: 1))
+        await service.set(.success(.stub(1, of: 1, ids: ["a"])))
 
-        let result = try await sut.loadPhotos(query: "cats", page: 1)
+        let result = try await sut.loadPhotos(for: PhotoSearch(text: "cats"), page: 1)
         let savedBeforeOpening = await cache.log
         await cache.open()
         await sut.waitForSaves()
@@ -105,8 +105,8 @@ final class PhotosListInteractorTests: XCTestCase {
         let cache = GatedCache()
         let sut = PhotosListInteractor(service: service, cache: cache)
         for (page, id) in [(1, "a"), (2, "b"), (3, "c")] {
-            service.result = .success(PhotosPage(photos: [.stub(id)], page: page, totalPages: 3))
-            _ = try await sut.loadPhotos(query: "cats", page: page)
+            await service.set(.success(.stub(page, of: 3, ids: [id])))
+            _ = try await sut.loadPhotos(for: PhotoSearch(text: "cats"), page: page)
         }
 
         await cache.open()
@@ -126,13 +126,13 @@ final class PhotosListInteractorTests: XCTestCase {
     ]
 
     private func load(page: Int, ids: String...) async throws {
-        service.result = .success(PhotosPage(photos: ids.map { .stub($0) }, page: page, totalPages: 2))
-        _ = try await sut.loadPhotos(query: "cats", page: page)
+        await service.set(.success(.stub(page, of: 2, ids: ids)))
+        _ = try await sut.loadPhotos(for: PhotoSearch(text: "cats"), page: page)
     }
 
     private func assertFails(with expected: NetworkError, page: Int, line: UInt = #line) async {
         do {
-            _ = try await sut.loadPhotos(query: "cats", page: page)
+            _ = try await sut.loadPhotos(for: PhotoSearch(text: "cats"), page: page)
             XCTFail("Expected an error", line: line)
         } catch {
             XCTAssertEqual(error as? NetworkError, expected, line: line)

@@ -10,12 +10,13 @@ struct HTMLText {
     let text: String
     let firstLink: URL?
 
-    private static let entities = ["&quot;": "\"", "&#039;": "'", "&#39;": "'", "&lt;": "<", "&gt;": ">", "&nbsp;": " ", "&amp;": "&"]
+    /// In this order: "&amp;" comes last, so that "&amp;lt;" becomes "&lt;" and not "<".
+    private static let entities = [("&quot;", "\""), ("&#039;", "'"), ("&#39;", "'"), ("&lt;", "<"), ("&gt;", ">"),
+                                   ("&nbsp;", " "), ("&amp;", "&")]
 
     init(_ html: String) {
         var text = html.replacingOccurrences(of: "<[^>]+>", with: " ", options: .regularExpression)
-        // "&amp;" comes last, so that "&amp;lt;" becomes "&lt;" and not "<".
-        for (entity, character) in Self.entities.sorted(by: { $0.key != "&amp;" && $1.key == "&amp;" }) {
+        for (entity, character) in Self.entities {
             text = text.replacingOccurrences(of: entity, with: character)
         }
         self.text = text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
