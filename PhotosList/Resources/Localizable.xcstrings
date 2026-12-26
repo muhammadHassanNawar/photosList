@@ -1,0 +1,754 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%1$@, by %2$@" : {
+      "comment" : "Photo read by VoiceOver: title, author",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@، بواسطة %2$@"
+          }
+        }
+      }
+    },
+    "Add to favorites" : {
+      "comment" : "Button",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة إلى المفضلة"
+          }
+        }
+      }
+    },
+    "Any" : {
+      "comment" : "Filter value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكل"
+          }
+        }
+      }
+    },
+    "Author" : {
+      "comment" : "Photo detail title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المؤلف"
+          }
+        }
+      }
+    },
+    "Check your connection and try again." : {
+      "comment" : "Error next step",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحقق من اتصالك وحاول مرة أخرى."
+          }
+        }
+      }
+    },
+    "Clear all" : {
+      "comment" : "Button that deletes every recent search",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح الكل"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "comment" : "Button that closes a photo",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إغلاق"
+          }
+        }
+      }
+    },
+    "Commercial use allowed" : {
+      "comment" : "Licence filter value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُسمح بالاستخدام التجاري"
+          }
+        }
+      }
+    },
+    "Connect to the internet to load more photos." : {
+      "comment" : "Error next step, later page",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اتصل بالإنترنت لتحميل المزيد من الصور."
+          }
+        }
+      }
+    },
+    "Delete %@" : {
+      "comment" : "Button that deletes one recent search",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف %@"
+          }
+        }
+      }
+    },
+    "Double-tap to zoom" : {
+      "comment" : "Accessibility hint of a photo",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط مرتين للتكبير"
+          }
+        }
+      }
+    },
+    "Favorites" : {
+      "comment" : "Screen title and button",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المفضلة"
+          }
+        }
+      }
+    },
+    "Filters" : {
+      "comment" : "Button and menu title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عوامل التصفية"
+          }
+        }
+      }
+    },
+    "Landscape" : {
+      "comment" : "Orientation filter value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أفقي"
+          }
+        }
+      }
+    },
+    "Large" : {
+      "comment" : "Size filter value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كبير"
+          }
+        }
+      }
+    },
+    "Licence" : {
+      "comment" : "Filter and photo detail title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الترخيص"
+          }
+        }
+      }
+    },
+    "Load more" : {
+      "comment" : "Button at the end of the list",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحميل المزيد"
+          }
+        }
+      }
+    },
+    "Medium" : {
+      "comment" : "Size filter value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوسط"
+          }
+        }
+      }
+    },
+    "No favorites yet" : {
+      "comment" : "Empty favorites title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد صور مفضلة بعد"
+          }
+        }
+      }
+    },
+    "No photos found for “%@”" : {
+      "comment" : "No results, with the search text",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد صور عن «%@»"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "comment" : "Dismiss alert",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حسنًا"
+          }
+        }
+      }
+    },
+    "Offline: showing saved photos" : {
+      "comment" : "Saved photos notice",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد اتصال: تُعرض الصور المحفوظة"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "comment" : "Button",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح الإعدادات"
+          }
+        }
+      }
+    },
+    "Opens in the browser" : {
+      "comment" : "Accessibility hint of a link",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح في المتصفح"
+          }
+        }
+      }
+    },
+    "Orientation" : {
+      "comment" : "Filter title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاتجاه"
+          }
+        }
+      }
+    },
+    "Original page" : {
+      "comment" : "Link to the page of a photo",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصفحة الأصلية"
+          }
+        }
+      }
+    },
+    "Photos List has no permission to add photos. You can allow it in Settings." : {
+      "comment" : "Result of saving a photo",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ليس لدى «قائمة الصور» إذن لإضافة الصور. يمكنك السماح بذلك من الإعدادات."
+          }
+        }
+      }
+    },
+    "Photos Search" : {
+      "comment" : "Search screen title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البحث عن الصور"
+          }
+        }
+      }
+    },
+    "Please wait a moment and try again." : {
+      "comment" : "Error next step",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُرجى الانتظار قليلًا ثم المحاولة مرة أخرى."
+          }
+        }
+      }
+    },
+    "Portrait" : {
+      "comment" : "Orientation filter value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عمودي"
+          }
+        }
+      }
+    },
+    "Public domain" : {
+      "comment" : "Licence filter value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملكية عامة"
+          }
+        }
+      }
+    },
+    "Recent searches" : {
+      "comment" : "Title above the recent searches",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عمليات البحث الأخيرة"
+          }
+        }
+      }
+    },
+    "Remove from favorites" : {
+      "comment" : "Button",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إزالة من المفضلة"
+          }
+        }
+      }
+    },
+    "Reset filters" : {
+      "comment" : "Menu item",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة ضبط عوامل التصفية"
+          }
+        }
+      }
+    },
+    "Save to Photos" : {
+      "comment" : "Button",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ في الصور"
+          }
+        }
+      }
+    },
+    "Saved to Photos" : {
+      "comment" : "Result of saving a photo",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم الحفظ في الصور"
+          }
+        }
+      }
+    },
+    "Search for something to see photos of it." : {
+      "comment" : "First launch",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابحث عن أي شيء لترى صورًا له."
+          }
+        }
+      }
+    },
+    "Search limit reached: showing saved photos" : {
+      "comment" : "Saved photos notice",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم بلوغ حد البحث: تُعرض الصور المحفوظة"
+          }
+        }
+      }
+    },
+    "Search photos" : {
+      "comment" : "Search field placeholder",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابحث عن صور"
+          }
+        }
+      }
+    },
+    "See the original page for the licence" : {
+      "comment" : "Photo without a licence",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "راجع الصفحة الأصلية لمعرفة الترخيص"
+          }
+        }
+      }
+    },
+    "Service unavailable: showing saved photos" : {
+      "comment" : "Saved photos notice",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخدمة غير متاحة: تُعرض الصور المحفوظة"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "comment" : "Button",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشاركة"
+          }
+        }
+      }
+    },
+    "Size" : {
+      "comment" : "Filter title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحجم"
+          }
+        }
+      }
+    },
+    "Slow connection: showing saved photos" : {
+      "comment" : "Saved photos notice",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاتصال بطيء: تُعرض الصور المحفوظة"
+          }
+        }
+      }
+    },
+    "Small" : {
+      "comment" : "Size filter value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صغير"
+          }
+        }
+      }
+    },
+    "Some saved data could not be read, so it was set aside and a new file was started." : {
+      "comment" : "Notice at launch",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّرت قراءة بعض البيانات المحفوظة، لذلك وُضعت جانبًا وبدأ التطبيق ملفًا جديدًا."
+          }
+        }
+      }
+    },
+    "Something went wrong" : {
+      "comment" : "Error title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدث خطأ ما"
+          }
+        }
+      }
+    },
+    "Square" : {
+      "comment" : "Orientation filter value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مربع"
+          }
+        }
+      }
+    },
+    "Tap the heart on a photo to keep it here, even without a connection." : {
+      "comment" : "Empty favorites text",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على القلب في أي صورة لتبقى هنا، حتى بدون اتصال."
+          }
+        }
+      }
+    },
+    "The connection is not secure" : {
+      "comment" : "Error title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاتصال غير آمن"
+          }
+        }
+      }
+    },
+    "The favorite could not be saved. Your device may be full." : {
+      "comment" : "Result of adding a favorite",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر حفظ الصورة في المفضلة. قد تكون مساحة جهازك ممتلئة."
+          }
+        }
+      }
+    },
+    "The photo could not be saved. Please try again." : {
+      "comment" : "Result of saving a photo",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر حفظ الصورة. يُرجى المحاولة مرة أخرى."
+          }
+        }
+      }
+    },
+    "The photo could not be shared. Please try again." : {
+      "comment" : "Result of sharing a photo",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّرت مشاركة الصورة. يُرجى المحاولة مرة أخرى."
+          }
+        }
+      }
+    },
+    "The photo service cannot be reached" : {
+      "comment" : "Error title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر الوصول إلى خدمة الصور"
+          }
+        }
+      }
+    },
+    "The photo service has a problem" : {
+      "comment" : "Error title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هناك مشكلة في خدمة الصور"
+          }
+        }
+      }
+    },
+    "The photo service limits how often you can search. Please try again later." : {
+      "comment" : "Error next step",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحدّ خدمة الصور من عدد مرات البحث. يُرجى المحاولة لاحقًا."
+          }
+        }
+      }
+    },
+    "The photo service refused this search" : {
+      "comment" : "Error title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رفضت خدمة الصور هذا البحث"
+          }
+        }
+      }
+    },
+    "There are no saved photos for this search. Connect to the internet and try again." : {
+      "comment" : "Error next step, first page",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد صور محفوظة لهذا البحث. اتصل بالإنترنت وحاول مرة أخرى."
+          }
+        }
+      }
+    },
+    "This is taking too long" : {
+      "comment" : "Error title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستغرق هذا وقتًا طويلًا"
+          }
+        }
+      }
+    },
+    "This photo could not be loaded." : {
+      "comment" : "Picture error",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر تحميل هذه الصورة."
+          }
+        }
+      }
+    },
+    "Too many searches" : {
+      "comment" : "Error title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عدد كبير من عمليات البحث"
+          }
+        }
+      }
+    },
+    "Try again" : {
+      "comment" : "Button after a failure",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حاول مرة أخرى"
+          }
+        }
+      }
+    },
+    "Try different words." : {
+      "comment" : "Error next step",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جرّب كلمات مختلفة."
+          }
+        }
+      }
+    },
+    "Try other words or fewer filters." : {
+      "comment" : "Under the no results title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جرّب كلمات أخرى أو قلّل عوامل التصفية."
+          }
+        }
+      }
+    },
+    "Unknown author" : {
+      "comment" : "Photo without an author",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مؤلف غير معروف"
+          }
+        }
+      }
+    },
+    "Untitled photo" : {
+      "comment" : "Photo without a title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صورة بلا عنوان"
+          }
+        }
+      }
+    },
+    "Use another network and try again." : {
+      "comment" : "Error next step",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم شبكة أخرى وحاول مرة أخرى."
+          }
+        }
+      }
+    },
+    "You are offline" : {
+      "comment" : "Error title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد اتصال بالإنترنت"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
